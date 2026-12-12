@@ -1,20 +1,13 @@
 pipeline {
-    agent none
+    agent any
+    parameters {
+        string(name: 'GREETING', defaultValue: 'Hello', description: 'The greeting message')
+        choice(name: 'BRANCH', choices: ['master', 'dev'], description: 'Branch to build')
+    }
     stages {
-        stage('A - Przygotowanie') {
+        stage('Example') {
             steps {
-                echo 'WYKONANO A'
-            }
-        }
-        stage('B - Sprawdzenie') {
-            steps {
-                echo 'WYKONANO B'
-            }
-        }
-        stage('C - Podsumowanie') {
-            steps {
-                echo 'WYKONANO C'
+                echo "${params.GREETING}, we are building the ${params.BRANCH} branch."
             }
         }
     }
-}
